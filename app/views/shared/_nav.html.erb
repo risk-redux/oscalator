@@ -23,23 +23,23 @@
                   <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">OSCAL Components</a>
                   <ul class="dropdown-menu">                    
                     <li>
-                      <a class="dropdown-item" href="#">OSCSL Layers</a>
+                      <%= link_to "OSCAL Layers", oscal_layers_path(), { class: "dropdown-item" } %>
                     </li>
                     <li>
-                      <a class="dropdown-item" href="#">OSCSL Models</a>
+                      <%= link_to "OSCAL Models", oscal_models_path(), { class: "dropdown-item" } %>
                     </li>
                     <li>
-                      <a class="dropdown-item" href="#">OSCSL References</a>
+                      <%= link_to "OSCAL References", oscal_references_path(), { class: "dropdown-item" } %>
                     </li>
                     <li>
-                      <a class="dropdown-item" href="#">OSCSL Schemas</a>
+                      <%= link_to "OSCAL Schemas", oscal_schemas_path(), { class: "dropdown-item" } %>
                     </li>
                   </ul>
                 </li>
                 <li>
                   <hr>
                 </li>
-                <li>
+                <li class="nav-item">
                   <%= link_to about_path, { class: "nav-link" } do %>
                   <i class="fa-regular fa-circle-info fa-fw"></i> About
                   <% end %>

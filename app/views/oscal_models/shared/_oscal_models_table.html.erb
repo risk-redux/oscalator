@@ -1,0 +1,38 @@
+<table class="table table-sm table-striped">
+    <thead>
+    <tr>
+        <th scope="col">layer</th>
+        <th scope="col">title</th>
+        <th scope="col">version</th>
+        <th scope="col">state</th>
+        <th scope="col" class="text-end">actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% oscal_models.each do |m| %>
+    <tr>
+        <td>
+            <%= link_to oscal_layer_path(m.oscal_layer.id), { class: "link-underline link-underline-opacity-0" } do %>
+            <i class="fa-solid fa-eye fa-fw"></i> <%= m.oscal_layer.title %>
+            <% end %>
+        </td>
+        <td>
+            <%= link_to oscal_model_path(m.id), { class: "link-underline link-underline-opacity-0" } do %>
+            <i class="fa-solid fa-eye fa-fw"></i> <%= m.title %>
+            <% end %>
+        </td>
+        <td>
+            <%= m.version %>
+        </td>
+        <td>
+            <%= m.current_state %>
+        </td>
+        <td class="text-end">
+        <%= button_to oscal_model_path(m.id), { method: :delete, class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Are you sure?" } } do %>
+        <i class="fa-solid fa-trash-xmark fa-fw"></i> Delete
+        <% end %>
+        </td>
+    </tr>
+    <% end %>
+    </tbody>
+</table>

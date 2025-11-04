@@ -12,4 +12,12 @@ module ApplicationHelper
   def lorem
     render "shared/lorem"
   end
+
+  def oscal_layers_table(oscal_layers)
+    render "/oscal_layers/shared/oscal_layers_table", oscal_layers: oscal_layers
+  end
+
+  def oscal_models_table(oscal_models)
+    render "/oscal_models/shared/oscal_models_table", oscal_models: oscal_models
+  end
 end

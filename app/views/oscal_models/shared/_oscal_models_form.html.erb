@@ -1,0 +1,40 @@
+<%= form_with model: @oscal_model do |form| %>
+  <div class="mb-3">
+    <%= form.label :title, { class: "form-label" } %>
+    <%= form.text_field :title, { class: "form-control", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :oscal_layer_id, { class: "form-label" } %>
+    <%= form.collection_select :oscal_layer_id, OscalLayer.all, :id, :title, { prompt: true }, { class: "form-select", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :version, { class: "form-label" } %>
+    <%= form.text_field :version, { class: "form-control", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :current_state, { class: "form-label" } %>
+    <%= form.text_field :current_state, { class: "form-control", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, { class: "form-label" } %>
+    <%= form.textarea :description, { class: "form-control", disabled: disabled, placeholder: @oscal_model.description, rows: "10" } %>
+  </div>
+
+  <% unless disabled %>
+  <div class="btn-toolbar" role="toolbar">
+    <div class="btn-group">
+      <%= form.submit "Submit", { class: "btn btn-primary" } %>
+    </div>
+    
+    <div class="btn-group">
+      <%= link_to oscal_models_path, { class: "btn btn-link" } do %>
+      <i class="fa-solid fa-backward-step"></i> Cancel
+      <% end %>
+    </div>
+  </div>
+  <% end %>
+<% end %>

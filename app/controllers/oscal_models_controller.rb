@@ -1,10 +1,11 @@
 class OscalModelsController < ApplicationController
+  before_action :set_oscal_model, only: %i[ show edit update destroy ]
+
   def index
     @oscal_models = OscalModel.all
   end
 
   def show
-    @oscal_model = OscalModel.find(params[:id])
   end
 
   def new
@@ -44,6 +45,6 @@ class OscalModelsController < ApplicationController
   end
 
   def oscal_model_params
-    params.expect(oscal_model: [ :title ])
+    params.expect(oscal_model: [ :title, :oscal_layer_id, :description, :current_state, :version ])
   end
 end
