@@ -7,6 +7,16 @@
       <span class="badge rounded-pill text-bg-info"><%= @oscal_models.count %></span>
     </h1>
 
+    <figure>
+      <blockquote class="blockquote">
+        <p>Each OSCAL model is represented in multiple, machine-readable formats (e.g., XML, JSON, YAML), which provide a serialization and encoding mechanism for representing and exchanging OSCAL data, also referred to as OSCAL content.</p>
+      </blockquote>
+
+      <figcaption class="blockquote-footer">
+        <cite title="NIST OSCAL | Layers and Models"><a href="https://pages.nist.gov/OSCAL/learn/concepts/layer/">NIST OSCAL | Layers and Models</a></cite>
+      </figcaption>
+    </figure>
+
     <p class="text-end">
       <%= link_to new_oscal_model_path, { class: "link-underline link-underline-opacity-0" } do %>
       <i class="fa-solid fa-square-plus fa-fw"></i> New

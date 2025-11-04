@@ -7,6 +7,16 @@
       <span class="badge rounded-pill text-bg-info"><%= @oscal_layers.count %></span>
     </h1>
 
+    <figure>
+      <blockquote class="blockquote">
+        <p>The OSCAL architecture is organized in a stack of layers. Each lower layer in the stack provides information structures that are referenced and used by each higher layer. Each layer is composed of one or more models, which represent a information structure supporting a specific operational purpose. Each model in OSCAL is intended to build on the information provided by the model(s) in the lower layers.</p>
+      </blockquote>
+
+      <figcaption class="blockquote-footer">
+        <cite title="NIST OSCAL | Layers and Models"><a href="https://pages.nist.gov/OSCAL/learn/concepts/layer/">NIST OSCAL | Layers and Models</a></cite>
+      </figcaption>
+    </figure>
+
     <p class="text-end">
       <%= link_to new_oscal_layer_path, { class: "link-underline link-underline-opacity-0" } do %>
       <i class="fa-solid fa-square-plus fa-fw"></i> New

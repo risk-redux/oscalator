@@ -39,3 +39,8 @@ p{
 th, td{
   font-family: 'Fira Mono', monospace;
 }
+
+
+.text-tiffany {
+  color: #0abab5;
+}
