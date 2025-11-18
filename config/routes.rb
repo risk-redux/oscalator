@@ -15,23 +15,9 @@ Rails.application.routes.draw do
   get "/", to: "static#index", as: :home
   get "/about", to: "static#about", as: :about
 
-  get "/oscal_schemas", to: "oscal_schemas#index", as: :oscal_schemas
-  get "/oscal_schemas/:id", to: "oscal_schemas#show", as: :oscal_schema
-  get "/oscal_schemas/new", to: "oscal_schemas#new"
-  post "/oscal_schemas", to: "oscal_schemas#create"
-  get "/oscal_schemas/:id/edit", to: "oscal_schemas#edit"
-  patch "/oscal_schemas/:id", to: "oscal_schemas#update"
-  put "/oscal_schemas/:id", to: "oscal_schemas#update"
-  delete "/oscal_schemas/:id", to: "oscal_schemas#destroy"
+  resources :oscal_schemas
 
-  get "/oscal_references", to: "oscal_references#index", as: :oscal_references
-  get "/oscal_references/:id", to: "oscal_references#show", as: :oscal_reference
-  get "/oscal_references/new", to: "oscal_references#new"
-  post "/oscal_references", to: "oscal_references#create"
-  get "/oscal_references/:id/edit", to: "oscal_references#edit"
-  patch "/oscal_references/:id", to: "oscal_references#update"
-  put "/oscal_references/:id", to: "oscal_references#update"
-  delete "/oscal_references/:id", to: "oscal_references#destroy"
+  resources :oscal_references
 
   resources :oscal_models
 

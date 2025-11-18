@@ -1,9 +1,43 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+OscalLayer.create!([
+  {title: "Control", description: "Cybersecurity frameworks often define a set of controls intended to reduce the risk to a system. Framework authors typically organize these controls into a catalog.\n\nOrganizations and system owners identify which controls are applicable to a system, which may include controls from more than one catalog. These are often referred to as a baseline or overlay."},
+  {title: "Implementation", description: "The OSCAL Implementation Layer focuses on the implementation of a system under a specific baseline as well as the individual components that may be incorporated into a system. A component is anything that can satisfy a control, such as a policy, process, compliance artifact (such as FIPS 140-2 validation), as well as hardware, software, and services."},
+  {title: "Assessment", description: "The OSCAL Assessment Layer focuses on assessment activities, on communicating all assessment findings including supporting evidence, and identifying and managing the remediation of identified risks to a system identified as a result of assessment activities. This includes the ability to report all findings.\n\nThe assessment layer will be expanded in OSCAL 2.0 to support the automation of assessment activities.\n\nUnder OSCAL, assessments are always expressed in the context of a specific system implementation relative to a defined set of controls. OSCAL supports both continuous assessment as well as traditional \"snapshot in time\" assessments."}
+])
+
+OscalModel.create!([
+  {oscal_layer_id: 1, title: "Catalog", description: "The OSCAL catalog model represents a collection of controls, represented as a control catalog.\n\nThe OSCAL catalog model was designed to represent security and privacy controls in standardized, machine-readable formats. The OSCAL catalog model standardizes the representation of control definitions from different sources (e.g., SP 800-53, ISO/IEC 27002, COBIT 5) allowing control information to be easily searched, imported, and exported by applications using a common format.\n\nThe OSCAL catalog model was designed to represent security and privacy controls; however, it may be possible to apply OSCAL to other applications related to safety, health, or other purposes. These other applications have not been explored so far.", current_state: "Released"},
+  {oscal_layer_id: 1, title: "Profile", description: "The OSCAL Profile model represents a baseline of selected controls from one or more control catalogs, which is referred to as a \"profile\" in OSCAL. The Profile model is the sole model in the OSCAL Control layer.", current_state: "Released"},
+  {oscal_layer_id: 2, title: "Component Definition", description: "The OSCAL component definition model represents a description of the controls that are supported in a given implementation of a hardware, software, service, policy, process, procedure, or compliance artifact (e.g., FIPS 140-2 validation). The component definition model is part of the OSCAL implementation layer.\n\nThe component definition model allows grouping related components into capabilities, and documenting how the combination of components in a capability together can satisfy specific controls that are not fully satisfied by a single component on its own.\n\nThese component definitions can be used by organizations implementing the thing defined by a given component to provide a significant amount of implementation details needed when documenting a system's control implementation in a system security plan. This information can be used by the system security plan author as a starting point for their work, saving time and cost.", current_state: "Released"},
+  {oscal_layer_id: 2, title: "System Security Plan", description: "The OSCAL system security plan (SSP) model represents a description of the control implementation of an information system. The SSP model is part of the OSCAL implementation layer.\n\nThe OSCAL SSP model enables full modeling of highly granular SSP content, including points of contact, system characteristics, and control satisfaction descriptions. At a more detailed level, this includes the system's authorization boundary, information types and categorization, inventory, and attachments. In terms of control satisfaction, it models control parameter values, responsible roles, implementation status, control origination, and a description of control satisfaction at a level of granularity down to a specific control statement. Control satisfaction can be defined for the system as a whole or for individual implemented components.", current_state: "Released"},
+  {oscal_layer_id: 3, title: "Assessment Plan", description: "The OSCAL assessment plan model represents the information contained within an assessment plan, and is typically used by anyone planning to perform an assessment or continuous monitoring activities on an information system to determine the degree to which that system complies with a given control baseline used by the system.\n\nIt was designed to use identical syntax to the assessment results model, for overlapping assemblies (Objectives, Assessment Subject, Assets, and Assessment Activities).", current_state: "Released"},
+  {oscal_layer_id: 3, title: "Assessment Results", description: "The OSCAL Assessment Results model defines the information contained within an assessment report supporting assessment and continuous monitoring capabilities.", current_state: "Released"},
+  {oscal_layer_id: 4, title: "Plan of Action and Milestones", description: "The OSCAL Plan of Action and Milestones (POA&M) model defines the information contained within a POA&M.", current_state: "Released"}
+])
+
+OscalReference.create!([
+  {oscal_model_id: 1, is_current: 1, url: "https://pages.nist.gov/OSCAL-Reference/models/latest/catalog/"},
+  {oscal_model_id: 2, is_current: 1, url: "https://pages.nist.gov/OSCAL-Reference/models/latest/profile/"},
+  {oscal_model_id: 3, is_current: 1, url: "https://pages.nist.gov/OSCAL-Reference/models/latest/component-definition/"},
+  {oscal_model_id: 4, is_current: 1, url: "https://pages.nist.gov/OSCAL-Reference/models/latest/system-security-plan/"},
+  {oscal_model_id: 5, is_current: 1, url: "https://pages.nist.gov/OSCAL-Reference/models/latest/assessment-plan/"},
+  {oscal_model_id: 6, is_current: 1, url: "https://pages.nist.gov/OSCAL-Reference/models/latest/assessment-results/"},
+  {oscal_model_id: 7, is_current: 1, url: "https://pages.nist.gov/OSCAL-Reference/models/latest/plan-of-action-and-milestones/"}
+])
+
+OscalSchema.create!([
+  {oscal_model_id: 1, format: "JSON", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_catalog_schema.json"},
+  {oscal_model_id: 1, format: "XML", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_catalog_schema.xsd"},
+  {oscal_model_id: 2, format: "JSON", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_profile_schema.json"},
+  {oscal_model_id: 2, format: "XML", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_profile_schema.xsd"},
+  {oscal_model_id: 3, format: "JSON", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_component_schema.json"},
+  {oscal_model_id: 3, format: "XML", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_component_schema.xsd"},
+  {oscal_model_id: 4, format: "JSON", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_ssp_schema.json"},
+  {oscal_model_id: 4, format: "XML", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_ssp_schema.xsd"}
+  {oscal_model_id: 5, format: "JSON", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_assessment-plan_schema.json"},
+  {oscal_model_id: 5, format: "XML", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_assessment-plan_schema.xsd"},
+  {oscal_model_id: 6, format: "JSON", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_assessment-results_schema.json"},
+  {oscal_model_id: 6, format: "XML", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_assessment-results_schema.xsd"},
+  {oscal_model_id: 7, format: "JSON", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_poam_schema.json"},
+  {oscal_model_id: 7, format: "XML", is_current: 1, url: "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_poam_schema.xsd"},
+])
+

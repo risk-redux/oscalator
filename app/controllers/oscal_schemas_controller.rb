@@ -1,10 +1,11 @@
 class OscalSchemasController < ApplicationController
+  before_action :set_oscal_schema, only: %i[ show edit update destroy ]
+
   def index
     @oscal_schemas = OscalSchema.all
   end
 
   def show
-    @oscal_schema = OscalSchema.find(params[:id])
   end
 
   def new
@@ -14,7 +15,7 @@ class OscalSchemasController < ApplicationController
   def create
     @oscal_schema = OscalSchema.new(oscal_schema_params)
     if @oscal_schema.save
-      redirect_to @oscal_schema
+      redirect_to oscal_schemas_path
     else
       render :new, status: :unprocessable_entity
     end
@@ -25,7 +26,7 @@ class OscalSchemasController < ApplicationController
 
   def update
     if @oscal_schema.update(oscal_schema_params)
-      redirect_to @oscal_schema
+      redirect_to oscal_schemas_path
     else
       render :edit, status: :unprocessable_entity
     end
@@ -44,6 +45,6 @@ class OscalSchemasController < ApplicationController
   end
 
   def oscal_schema_params
-    params.expect(oscal_schema: [ :title ])
+    params.expect(oscal_schema: [ :oscal_model_id, :url, :format ])
   end
 end

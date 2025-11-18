@@ -1,0 +1,35 @@
+<figure>
+    <table class="table table-sm table-striped">
+        <thead>
+        <tr>
+            <th scope="col">layer</th>
+            <th scope="col">model</th>
+            <th scope="col">format</th>
+            <th scope="col" class="text-end">actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% oscal_schemas.each do |r| %>
+        <tr>
+            <td>
+            <%= link_to oscal_layer_path(r.oscal_model.oscal_layer), { class: "link-underline link-underline-opacity-0" } do %>
+            <i class="fa-solid fa-eye fa-fw"></i> <%= r.oscal_model.oscal_layer.title %>
+            <% end %>
+            </td>
+            <td>
+            <%= link_to oscal_model_path(r.oscal_model), { class: "link-underline link-underline-opacity-0" } do %>
+            <i class="fa-solid fa-eye fa-fw"></i> <%= r.oscal_model.title %>
+            <% end %>
+            </td>
+            <td><a href="<%= r.url %>"><%= r.format %> <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
+
+            <td class="text-end">
+            <%= button_to oscal_schema_path(r.id), { method: :delete, class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Are you sure?" } } do %>
+            <i class="fa-solid fa-trash-xmark fa-fw"></i> Delete
+            <% end %>
+            </td>
+        </tr>
+        <% end %>
+        </tbody>
+    </table>
+</figure>

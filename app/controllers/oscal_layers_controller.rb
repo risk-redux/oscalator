@@ -26,7 +26,7 @@ class OscalLayersController < ApplicationController
 
   def update
     if @oscal_layer.update(oscal_layer_params)
-      redirect_to @oscal_layer
+      redirect_to oscal_layers_path
     else
       render :edit, status: :unprocessable_entity
     end

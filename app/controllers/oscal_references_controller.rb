@@ -1,10 +1,11 @@
 class OscalReferencesController < ApplicationController
+  before_action :set_oscal_reference, only: %i[ show edit update destroy ]
+
   def index
     @oscal_references = OscalReference.all
   end
 
   def show
-    @oscal_reference = OscalReference.find(params[:id])
   end
 
   def new
@@ -14,7 +15,7 @@ class OscalReferencesController < ApplicationController
   def create
     @oscal_reference = OscalReference.new(oscal_reference_params)
     if @oscal_reference.save
-      redirect_to @oscal_reference
+      redirect_to oscal_references_path
     else
       render :new, status: :unprocessable_entity
     end
@@ -25,7 +26,7 @@ class OscalReferencesController < ApplicationController
 
   def update
     if @oscal_reference.update(oscal_reference_params)
-      redirect_to @oscal_reference
+      redirect_to oscal_references_path
     else
       render :edit, status: :unprocessable_entity
     end
@@ -44,6 +45,6 @@ class OscalReferencesController < ApplicationController
   end
 
   def oscal_reference_params
-    params.expect(oscal_reference: [ :title ])
+    params.expect(oscal_reference: [ :oscal_model_id, :url ])
   end
 end

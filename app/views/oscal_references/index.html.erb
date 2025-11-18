@@ -1,2 +1,19 @@
-<h1>OscalReferences#index</h1>
-<p>Find me in app/views/oscal_references/index.html.erb</p>
+<%- view_title "OSCAL References" %>
+
+<% content_for :main do %>
+<div class="row">
+  <div class="col-12">
+    <h1>OSCAL References
+      <span class="badge rounded-pill text-bg-info"><%= @oscal_references.count %></span>
+    </h1>
+
+    <p class="text-end">
+      <%= link_to new_oscal_reference_path, { class: "link-underline link-underline-opacity-0" } do %>
+      <i class="fa-solid fa-square-plus fa-fw"></i> New
+      <% end %>
+    </p>
+
+    <%= oscal_references_table(@oscal_references) %>
+  </div>
+</div>
+<% end %>

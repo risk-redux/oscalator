@@ -1,0 +1,35 @@
+<%= form_with model: @oscal_schema do |form| %>
+  <div class="mb-3">
+    <%= form.label :oscal_model_id, { class: "form-label" } %>
+    <%= form.collection_select :oscal_model_id, OscalModel.all, :id, :title, { prompt: true }, { class: "form-select", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :format, { class: "form-label" } %>
+    <%= form.text_field :format, { class: "form-control", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :url, { class: "form-label" } %>
+    <%= form.text_field :url, { class: "form-control", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :blob, { class: "form-label" } %>
+    <%= form.textarea :blob, { class: "form-control", disabled: disabled, placeholder: @oscal_schema.blob, rows: "10" } %>
+  </div>
+
+  <% unless disabled %>
+  <div class="btn-toolbar" role="toolbar">
+    <div class="btn-group">
+      <%= form.submit "Submit", { class: "btn btn-primary" } %>
+    </div>
+    
+    <div class="btn-group">
+      <%= link_to oscal_schemas_path, { class: "btn btn-link" } do %>
+      <i class="fa-solid fa-backward-step"></i> Cancel
+      <% end %>
+    </div>
+  </div>
+  <% end %>
+<% end %>

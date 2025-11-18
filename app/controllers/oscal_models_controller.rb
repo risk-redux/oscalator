@@ -15,7 +15,7 @@ class OscalModelsController < ApplicationController
   def create
     @oscal_model = OscalModel.new(oscal_model_params)
     if @oscal_model.save
-      redirect_to @oscal_model
+      redirect_to oscal_models_path
     else
       render :new, status: :unprocessable_entity
     end
@@ -26,7 +26,7 @@ class OscalModelsController < ApplicationController
 
   def update
     if @oscal_model.update(oscal_model_params)
-      redirect_to @oscal_model
+      redirect_to oscal_models_path
     else
       render :edit, status: :unprocessable_entity
     end

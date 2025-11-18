@@ -16,7 +16,12 @@
     <hr>
 
     <h2>OSCAL References</h2>
+
+    <%= oscal_references_table(@oscal_model.oscal_references) %>
+
     <h2>OSCAL Schemas</h2>
+    
+    <%= oscal_schemas_table(@oscal_model.oscal_schemas) %>
   </div>
 </div>
 <% end %>

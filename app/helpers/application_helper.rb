@@ -20,4 +20,12 @@ module ApplicationHelper
   def oscal_models_table(oscal_models)
     render "/oscal_models/shared/oscal_models_table", oscal_models: oscal_models
   end
+
+  def oscal_references_table(oscal_references)
+    render "/oscal_references/shared/oscal_references_table", oscal_references: oscal_references
+  end
+
+  def oscal_schemas_table(oscal_schemas)
+    render "/oscal_schemas/shared/oscal_schemas_table", oscal_schemas: oscal_schemas
+  end
 end

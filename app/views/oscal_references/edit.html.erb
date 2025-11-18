@@ -1,0 +1,13 @@
+<%- view_title "Edit OSCAL Reference - #{ @oscal_reference.oscal_model.title }" %>
+
+<% content_for :main do %>
+<div class="row">
+  <div class="col-12">
+    <h1>Edit OSCAL Reference</h1>
+
+    <%= oscal_references_form %>
+
+    <hr>
+  </div>
+</div>
+<% end %>

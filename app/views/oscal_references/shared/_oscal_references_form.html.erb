@@ -1,0 +1,25 @@
+<%= form_with model: @oscal_reference do |form| %>
+  <div class="mb-3">
+    <%= form.label :oscal_model_id, { class: "form-label" } %>
+    <%= form.collection_select :oscal_model_id, OscalModel.all, :id, :title, { prompt: true }, { class: "form-select", disabled: disabled } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :url, { class: "form-label" } %>
+    <%= form.text_field :url, { class: "form-control", disabled: disabled } %>
+  </div>
+
+  <% unless disabled %>
+  <div class="btn-toolbar" role="toolbar">
+    <div class="btn-group">
+      <%= form.submit "Submit", { class: "btn btn-primary" } %>
+    </div>
+    
+    <div class="btn-group">
+      <%= link_to oscal_references_path, { class: "btn btn-link" } do %>
+      <i class="fa-solid fa-backward-step"></i> Cancel
+      <% end %>
+    </div>
+  </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,13 @@
+<%- view_title "Edit OSCAL Schema - #{ @oscal_schema.oscal_model.title }" %>
+
+<% content_for :main do %>
+<div class="row">
+  <div class="col-12">
+    <h1>Edit OSCAL Schema</h1>
+
+    <%= oscal_schemas_form %>
+
+    <hr>
+  </div>
+</div>
+<% end %>

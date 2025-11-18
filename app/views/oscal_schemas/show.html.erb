@@ -1,0 +1,17 @@
+<%- view_title "OSCAL Schema - #{ @oscal_schema.oscal_model.title }" %>
+
+<% content_for :main do %>
+<div class="row">
+  <div class="col-12">
+    <h1><%= @oscal_schema.oscal_model.title %> Model Schema</h1>
+
+    <%= oscal_schemas_form(true) %>
+
+    <p class="text-end">
+      <%= link_to edit_oscal_schema_path(@oscal_schema), { class: "link-underline link-underline-opacity-0" } do %>
+      <i class="fa-solid fa-pencil fa-fw"></i> Edit
+      <% end %>
+    </p>
+  </div>
+</div>
+<% end %>
