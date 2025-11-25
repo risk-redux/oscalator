@@ -362,6 +362,7 @@ DEPENDENCIES
   jbuilder
   jsbundling-rails
   kamal
+  nokogiri
   pg
   propshaft
   puma (>= 5.0)

@@ -3,7 +3,7 @@
   <nav class="navbar navbar-light" style="background-color: #ffffff;">
     <div class="container">
       <%= link_to(root_path(), { class: "navbar-brand" , title: "oscalator for NIST SP 800-37!" }) do %>
-        oscalator
+        oscalator <span>[demo]</span>
         <i class="fa-regular fa-abacus text-tiffany"></i>
         <% end %>
 
@@ -20,7 +20,7 @@
             <div class="offcanvas-body">
               <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">OSCAL Components</a>
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-regular fa-diamonds-4 fa-fw"></i> OSCAL Components</a>
                   <ul class="dropdown-menu">                    
                     <li>
                       <%= link_to "OSCAL Layers", oscal_layers_path(), { class: "dropdown-item" } %>
@@ -36,9 +36,24 @@
                     </li>
                   </ul>
                 </li>
+                
+
+                <li class="nav-item">
+                  <%= link_to "#", { class: "nav-link" } do %>
+                  <i class="fa-regular fa-pen-clip fa-fw"></i> Content Creator
+                  <% end %>
+                </li>
+
+                <li class="nav-item">
+                  <%= link_to validator_path, { class: "nav-link" } do %>
+                  <i class="fa-regular fa-badge-check fa-fw"></i> Validator
+                  <% end %>
+                </li>
+                
                 <li>
                   <hr>
                 </li>
+                
                 <li class="nav-item">
                   <%= link_to about_path, { class: "nav-link" } do %>
                   <i class="fa-regular fa-circle-info fa-fw"></i> About

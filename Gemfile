@@ -78,3 +78,4 @@ end
 gem "pg"
 
 gem "seed_dump"
+gem "nokogiri"

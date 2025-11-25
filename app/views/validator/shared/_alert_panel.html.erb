@@ -1,0 +1,49 @@
+<div id="messages">
+  <% unless messages.nil? || messages[:failure_messages].empty? %>
+  <div class="alert alert-danger" role="alert">
+    <h2>Failure</h2>
+
+    <ul>
+    <% messages[:failure_messages].each do |s| %>
+      <li>
+      <%= s %>
+      </li>
+    <% end %>
+    </ul>
+
+    <hr>
+  </div>
+  <% end %>
+
+  <% unless messages.nil? || messages[:warning_messages].empty? %>
+  <div class="alert alert-warning" role="alert">
+    <h2>Warning</h2>
+
+    <ul>
+    <% messages[:warning_messages].each do |s| %>
+      <li>
+      <%= s %>
+      </li>
+    <% end %>
+    </ul>
+
+    <hr>
+  </div>
+  <% end %>
+  
+  <% unless messages.nil? || messages[:success_messages].empty? %>
+  <div class="alert alert-success" role="alert">
+    <h2>Success</h2>
+
+    <ul>
+    <% messages[:success_messages].each do |s| %>
+      <li>
+      <%= s %>
+      </li>
+    <% end %>
+    </ul>
+
+    <hr>
+  </div>
+  <% end %>
+</div>

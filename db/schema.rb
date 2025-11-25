@@ -24,8 +24,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_172925) do
   create_table "oscal_models", force: :cascade do |t|
     t.bigint "oscal_layer_id"
     t.string "title"
+    t.string "xml_node"
     t.text "description"
     t.string "current_state"
+    t.string "version"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["oscal_layer_id"], name: "index_oscal_models_on_oscal_layer_id"
@@ -36,6 +38,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_172925) do
     t.string "format"
     t.string "url"
     t.text "blob"
+    t.boolean "is_current"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["oscal_model_id"], name: "index_oscal_references_on_oscal_model_id"
@@ -46,6 +49,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_172925) do
     t.string "format"
     t.string "url"
     t.text "blob"
+    t.boolean "is_current"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["oscal_model_id"], name: "index_oscal_schemas_on_oscal_model_id"
