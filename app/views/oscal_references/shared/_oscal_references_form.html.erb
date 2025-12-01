@@ -1,12 +1,16 @@
 <%= form_with model: @oscal_reference do |form| %>
-  <div class="mb-3">
-    <%= form.label :oscal_model_id, { class: "form-label" } %>
+  <div class="row mb-3">
+    <%= form.label :oscal_model_id, { class: "form-label col-sm-2 col-form-label col-form-label-lg" } %>
+    <div class="col-sm-10">
     <%= form.collection_select :oscal_model_id, OscalModel.all, :id, :title, { prompt: true }, { class: "form-select", disabled: disabled } %>
+    </div>
   </div>
 
-  <div class="mb-3">
-    <%= form.label :url, { class: "form-label" } %>
+  <div class="row mb-3">
+    <%= form.label :url, { class: "form-label col-sm-2 col-form-label col-form-label-lg" } %>
+    <div class="col-sm-10">
     <%= form.text_field :url, { class: "form-control", disabled: disabled } %>
+    </div>
   </div>
 
   <% unless disabled %>
