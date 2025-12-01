@@ -28,4 +28,8 @@ module ApplicationHelper
   def oscal_schemas_table(oscal_schemas)
     render "/oscal_schemas/shared/oscal_schemas_table", oscal_schemas: oscal_schemas
   end
+
+  def oscal_documents_table(oscal_documents)
+    render "/oscal_documents/shared/oscal_documents_table", oscal_documents: oscal_documents
+  end
 end

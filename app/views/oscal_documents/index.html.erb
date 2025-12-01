@@ -1,0 +1,28 @@
+<%- view_title "OSCAL Documents" %>
+
+<% content_for :main do %>
+<div class="row">
+  <div class="col-12">
+    <h1>OSCAL Documents
+      <span class="badge rounded-pill text-bg-info"><%= @oscal_documents.count %></span>
+    </h1>
+
+    <div class="alert alert-info alert-dismissible" role="alert">
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      <h2>Note!</h2>
+      
+      <p class="lead">This inventory represents all the documents uploaded to <span class="fancy">oscalator</span> and validation results.</p>
+      <p>We don't save any of the data you upload. But <strong>please</strong> do not use this tool to process any sensitive information.</p>
+      <hr>
+    </div>
+
+    <p class="text-end">
+      <%= link_to new_oscal_document_path, { class: "link-underline link-underline-opacity-0" } do %>
+      <i class="fa-solid fa-square-plus fa-fw"></i> New
+      <% end %>
+    </p>
+
+    <%= oscal_documents_table(@oscal_documents) %>
+  </div>
+</div>
+<% end %>

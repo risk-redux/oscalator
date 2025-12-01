@@ -1,0 +1,32 @@
+<%- view_title "OSCAL Document - #{ @oscal_document.signature }" %>
+
+<% content_for :main do %>
+<div class="row">
+  <div class="col-12">
+    <h1>OSCAL Document</h1>
+
+    <p class="lead text-muted"><em><%= @oscal_document.signature %></em></p>
+
+    <%= form_with model: @oscal_document do |form| %>
+    <div class="mb-3">
+      <%= form.label :file_name, { class: "form-label" } %>
+      <%= form.text_field :file_name, { class: "form-control", disabled: true } %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :file_size, { class: "form-label" } %>
+      <%= form.text_field :file_size, { class: "form-control", disabled: true } %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :file_content_type, { class: "form-label" } %>
+      <%= form.text_field :file_content_type, { class: "form-control", disabled: true } %>
+    </div>
+    <% end %>
+
+    <hr>
+
+    <h2>Report Card</h2>
+  </div>
+</div>
+<% end %>

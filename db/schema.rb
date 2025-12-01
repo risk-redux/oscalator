@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_15_172925) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_28_200910) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "oscal_documents", force: :cascade do |t|
+    t.integer "oscal_schema_id"
+    t.text "blob"
+    t.string "signature"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "file_name"
+    t.string "file_ext"
+    t.string "file_content_type"
+    t.integer "file_size"
+    t.index ["signature"], name: "index_oscal_documents_on_signature", unique: true
+  end
 
   create_table "oscal_layers", force: :cascade do |t|
     t.string "title"

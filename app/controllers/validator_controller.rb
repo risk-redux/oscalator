@@ -9,17 +9,17 @@ class ValidatorController < ApplicationController
       failure_messages: [ ]
     }
 
-    unless params[:file].nil?
+    unless params[:oscal_document].nil?
       begin
         # Check file type. Naive.
-        content_type = ( params[:file].content_type == 'text/xml' )
-        file_type = ( File.extname(params[:file]) == '.xml' )
+        content_type = ( params[:oscal_document].content_type == 'text/xml' )
+        file_type = ( File.extname(params[:oscal_document]) == '.xml' )
         
         if file_type && content_type
           messages[:success_messages].push "File type correct."
 
           # Check XML well-formed.
-          file = File.open(params[:file]) { |f| Nokogiri::XML(f) }
+          file = File.open(params[:oscal_document]) { |f| Nokogiri::XML(f) }
 
           malforms = file.errors
 

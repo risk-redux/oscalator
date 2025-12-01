@@ -1,0 +1,36 @@
+<%- view_title "Document Validator" %>
+
+<% content_for :main do %>
+<div class="row">
+  <div class="col-12">
+    <h1>Document Validator</h1>
+
+    <div class="alert alert-info alert-dismissible" role="alert">
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      <h2>Note!</h2>
+      
+      <p class="lead">Currently, <span class="fancy">oscalator</span> is available for demo purposes only!</p>
+      <p>We don't save any of the data you upload. But <strong>please</strong> do not use this tool to process any sensitive information.</p>
+      <hr>
+    </div>
+
+    <%= form_with url: oscal_documents_path, method: :post, multipart: true do |form| %>
+    <div class="mb-3">
+      <%= form.label :file, "XML File", { class: "form-label", hidden: "hidden" } %>
+      <%= form.file_field :oscal_document, { class: "form-control form-control-lg" } %>
+      <div id="file-help-block" class="form-text">
+        We support validation of XML-formatted OSCAL content. More formats to come!
+      </div>
+    </div>
+
+    <div class="d-grid mb-3">
+      <%= form.submit "Validate!", { class: "btn btn-primary btn-block btn-lg" } %>
+    </div>
+    <% end %>
+
+    <div id="messages">
+      <!-- Target for `validate` action messages. -->
+    </div>
+  </div>
+</div>
+<% end %>

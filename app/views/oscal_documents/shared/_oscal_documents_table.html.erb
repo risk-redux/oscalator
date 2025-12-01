@@ -1,0 +1,37 @@
+<figure>
+    <table class="table table-sm table-striped">
+        <thead>
+        <tr>
+            <th scope="col">file_name</th>
+            <th scope="col">file_size</th>
+            <th scope="col">signature</th>
+            <th scope="col">schema</th>
+            <th scope="col">well_formed?</th>
+            <th scope="col">valid?</th>
+            <th scope="col" class="text-end">actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% oscal_documents.each do |r| %>
+        <tr>
+            <td scope="row"><%= r.file_name %></td>
+            <td scope="row"><%= r.file_size %></td>
+            <td>
+            <%= link_to oscal_document_path(r.id), { class: "link-underline link-underline-opacity-0" } do %>
+              <i class="fa-solid fa-eye fa-fw"></i> <%= r.short_sig(5) %>
+            <% end %>
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+            <td class="text-end">
+            <%= button_to oscal_document_path(r.id), { method: :delete, type: "button", class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Are you sure?" } } do %>
+              <i class="fa-solid fa-trash-xmark fa-fw"></i> Delete
+            <% end %>
+            </td>
+        </tr>
+        <% end %>
+        </tbody>
+    </table>
+</figure>

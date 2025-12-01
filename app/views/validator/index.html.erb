@@ -7,7 +7,7 @@
 
     <div class="alert alert-info alert-dismissible" role="alert">
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      <h2>Hey, you!</h2>
+      <h2>Note!</h2>
       
       <p class="lead">Currently, <span class="fancy">oscalator</span> is for demo purposes only!</p>
       <p>We don't save any of the data you upload. But <strong>please</strong> do not use this tool to process any sensitive information.</p>
@@ -17,7 +17,7 @@
     <%= form_with url: validate_path, method: :post, multipart: true do |form| %>
     <div class="mb-3">
       <%= form.label :file, "XML File", { class: "form-label", hidden: "hidden" } %>
-      <%= form.file_field :file, { class: "form-control form-control-lg" } %>
+      <%= form.file_field :oscal_document, { class: "form-control form-control-lg" } %>
       <div id="file-help-block" class="form-text">
         We support validation of XML-formatted OSCAL content. More formats to come!
       </div>
