@@ -12,7 +12,7 @@
         <tr>
             <td>
             <%= link_to oscal_layer_path(l.id), { class: "link-underline link-underline-opacity-0" } do %>
-            <i class="fa-solid fa-eye fa-fw"></i> <%= l.title %>
+            <%= l.title %>
             <% end %>
             </td>
             <td><%= l.oscal_models.count %></td>

@@ -45,100 +45,93 @@ before_action :set_oscal_document, only: %i[ show destroy ]
   # this code into the OscalDocument model.
   # ############################################################################
 
-  def file_type
-  end
-
-  def is_approved_file_type?
-  end
-
-  def is_well_formed?
-  end
-
-  def schema
-  end
-
-  def is_schema_valid?
-  end
-
   def signature(content)
     Digest::SHA256.hexdigest content
   end
 
-  def validate(oscal_document)
-    messages = {
-      success_messages: [ ],
-      warning_messages: [ ],
-      failure_messages: [ ]
+  def validate(file_ext, file_content_type, content)
+    block = {
+      oscal_schema_id: nil,
+      is_type_okay: nil,
+      is_well_formed: nil,
+      is_schema_valid: nil,
+      messages: [ ]
     }
 
-    unless params[:oscal_document].nil?
+    unless content.nil? || content.empty?
       begin
         # Check file type. Naive.
-        content_type = ( params[:oscal_document].content_type == 'text/xml' )
-        file_type = ( File.extname(params[:oscal_document]) == '.xml' )
-        
-        if file_type && content_type
-          messages[:success_messages].push "File type correct."
+        if file_content_type == 'text/xml' && file_ext == '.xml'
+          block[:is_type_okay] = true
 
           # Check XML well-formed.
-          file = File.open(params[:oscal_document]) { |f| Nokogiri::XML(f) }
+          nokogiri_object = Nokogiri::XML content
 
-          malforms = file.errors
+          malforms = nokogiri_object.errors
 
           if malforms.empty?
-            messages[:success_messages].push "File contains well-formed XML."
+            block[:is_well_formed] = true
 
             # Confirm OSCAL `Model` type.
-            model = file.root.name
+            model = nokogiri_object.root.name
             models = OscalModel.select(:xml_node).map { |x| x.xml_node }
 
             if models.include? model
               # Namespace searching.
-              version = file.xpath('//xmlns:metadata//xmlns:oscal-version')[0].text
+              version = nokogiri_object.xpath('//xmlns:metadata//xmlns:oscal-version')[0].text
 
               # TODO: Validate against OSCAL schema.
-              blob = OscalModel.where(xml_node: model).first.oscal_schemas.where(format: "XML").first.blob
-              schema_doc = Nokogiri::XML::Document.parse(blob)
+              schema_blob = OscalModel.where(xml_node: model).first.oscal_schemas.where(format: "XML").first.blob
+              schema_doc = Nokogiri::XML::Document.parse(schema_blob)
               schema = Nokogiri::XML::Schema.from_document(schema_doc)
               
-              errors = schema.validate file
+              errors = schema.validate nokogiri_object
 
               if errors.empty?
-                messages[:success_messages].push "Content is valid against `#{ model } [#{ version }]` OSCAL schema!"
+                block[:is_schema_valid] = true
               else
+                block[:is_schema_valid] = false
+
                 errors.each do |e|
-                  messages[:warning_messages].push "OSCAL Schema Validation Error: #{ e }"
+                  block[:messages].push "Error [OSCAL Schema Validation]: #{ e }"
                 end
               end
             else
-              messages[:failure_messages].push "Content does not specify a known OSCAL model."
+              block[:is_schema_valid] = false
+
+              block[:messages].push "Error [OSCAL Schema Validation]: Content does not specify a known OSCAL model."
             end
           else
             malforms.each do |m|
-              messages[:failure_messages].push "Malformed XML: #{ m }"
+              block[:is_well_formed] = false
+              block[:is_schema_valid] = false
+
+              block[:messages].push "Error [Malformed XML]: #{ m }"
             end
           end
         else
-          messages[:failure_messages].push "Validator currently only supports XML-formatted OSCAL content."
+          block[:is_type_okay] = false
+          block[:is_well_formed] = false
+          block[:is_schema_valid] = false
+
+          block[:messages].push "Error [Invalid Content]: Validator currently only supports XML-formatted OSCAL content."
         end
       rescue Exception => exp
-        messages[:failure_messages].push "ERROR: #{ exp }"
+        block[:is_type_okay] = false
+        block[:is_well_formed] = false
+        block[:is_schema_valid] = false
+
+        block[:messages].push "Error [General Exception]: #{ exp }"
       end
     else
-      messages[:failure_messages].push "Validator currently only supports XML-formatted OSCAL content."
+      block[:is_type_okay] = false
+      block[:is_well_formed] = false
+      block[:is_schema_valid] = false
+
+      block[:messages].push "Error [Invalid Content]: Validator currently only supports XML-formatted OSCAL content."
     end
 
-    respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          :messages,
-          partial: "validator/shared/alert_panel",
-          locals: { messages: messages }
-        )
-      end
-
-      format.html { redirect_to validator_url }
-    end
+    return block
   end
 
   def set_oscal_document
@@ -159,8 +152,22 @@ before_action :set_oscal_document, only: %i[ show destroy ]
     params[:meta][:file_ext] = file_ext
     params[:meta][:file_content_type] = file_content_type
     params[:meta][:file_size] = file_size
+    params[:meta] = params[:meta].merge validate(file_ext, file_content_type, content)
     # params[:meta][:all_the_other_attributes] = STUFF
 
-    params.expect(meta: [ :signature, :file_name, :file_ext, :file_content_type, :file_size ])
+    puts "\n\n\n", "PARAMS", params[:meta], "\n\n\n"
+
+    params.expect(meta: [ 
+      :signature, 
+      :file_name, 
+      :file_ext, 
+      :file_content_type, 
+      :file_size,
+      :oscal_schema_id,
+      :is_type_okay,
+      :is_well_formed,
+      :is_schema_valid,
+      messages: [ ]
+    ])
   end
 end

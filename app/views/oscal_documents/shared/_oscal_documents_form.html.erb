@@ -1,0 +1,32 @@
+<p class="lead text-muted"><em><%= @oscal_document.signature %></em></p>
+
+<%= form_with model: @oscal_document do |form| %>
+<div class="row mb-3">
+  <%= form.label :file_name, { class: "form-label col-sm-2 col-form-label col-form-label-lg" } %>
+  <div class="col-sm-10">
+  <%= form.text_field :file_name, { class: "form-control", disabled: true } %>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <%= form.label :file_size, { class: "form-label col-sm-2 col-form-label col-form-label-lg" } %>
+  <div class="col-sm-10">
+  <%= form.text_field :file_size, { class: "form-control", disabled: true } %>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <%= form.label :file_content_type, { class: "form-label col-sm-2 col-form-label col-form-label-lg" } %>
+  <div class="col-sm-10">
+  <%= form.text_field :file_content_type, { class: "form-control", disabled: true } %>
+  </div>
+</div>
+
+<div class="btn-toolbar" role="toolbar">
+  <div class="btn-group">
+    <%= link_to oscal_documents_path, { class: "btn btn-link" } do %>
+    <i class="fa-solid fa-backward-step"></i> OSCAL Documents
+    <% end %>
+  </div>
+</div>
+<% end %>

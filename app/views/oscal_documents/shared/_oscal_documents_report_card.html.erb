@@ -1,0 +1,49 @@
+<% if @oscal_document.is_type_okay.nil? && @oscal_document.is_well_formed.nil? && @oscal_document.is_schema_valid.nil? %>
+
+<div class="text-center">
+  <div class="spinner-border text-info" role="status">
+    <span class="visually-hidden">Processing...</span>
+  </div>
+</div>
+
+<% else %>
+  
+  <% if @oscal_document.is_type_okay == true %>
+  <div class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="fa-regular fa-circle-check fa-fw alert-icon"></i>
+    <div>
+      File type okay!
+    </div>
+  </div>
+  <% end %>
+
+  <% if @oscal_document.is_well_formed == true %>
+  <div class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="fa-regular fa-circle-check fa-fw alert-icon"></i>
+    <div>
+      Content is well-formed!
+    </div>
+  </div>  
+  <% end %>
+
+  <% if @oscal_document.is_schema_valid == true %>
+  <div class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="fa-regular fa-circle-check fa-fw alert-icon"></i>
+    <div>
+      Content successfully validates against OSCAL schema!
+    </div>
+  </div>
+  <% end %>
+
+  <% unless @oscal_document.messages.nil? || @oscal_document.messages.empty? %>
+    <% @oscal_document.messages.each do |m| %>
+    <div class="alert alert-warning d-flex align-items-center" role="alert">
+      <i class="fa-regular fa-triangle-exclamation fa-fw alert-icon"></i>
+      <div>
+        <%= m %>
+      </div>
+    </div>
+    <% end %>
+  <% end %>
+
+<% end %>

@@ -15,12 +15,12 @@
         <tr>
             <td>
                 <%= link_to oscal_layer_path(m.oscal_layer.id), { class: "link-underline link-underline-opacity-0" } do %>
-                <i class="fa-solid fa-eye fa-fw"></i> <%= m.oscal_layer.title %>
+                <%= m.oscal_layer.title %>
                 <% end %>
             </td>
             <td>
                 <%= link_to oscal_model_path(m.id), { class: "link-underline link-underline-opacity-0" } do %>
-                <i class="fa-solid fa-eye fa-fw"></i> <%= m.title %>
+                <%= m.title %>
                 <% end %>
             </td>
             <td>

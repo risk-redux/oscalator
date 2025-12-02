@@ -18,7 +18,7 @@
             <td scope="row"><%= r.file_size %></td>
             <td>
             <%= link_to oscal_document_path(r.id), { class: "link-underline link-underline-opacity-0" } do %>
-              <i class="fa-solid fa-eye fa-fw"></i> <%= r.short_sig(5) %>
+              <%= r.short_sig(5) %>
             <% end %>
             </td>
             <td></td>

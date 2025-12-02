@@ -44,6 +44,11 @@ th, td{
   font-family: 'Fira Mono', monospace;
 }
 
+.alert-icon {
+  font-size: 3.00em;
+  padding-right: 1.00em;
+}
+
 .text-tiffany {
   color: #0abab5;
 }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_28_200910) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_02_141835) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,6 +24,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_28_200910) do
     t.string "file_ext"
     t.string "file_content_type"
     t.integer "file_size"
+    t.boolean "is_type_okay"
+    t.boolean "is_well_formed"
+    t.boolean "is_schema_valid"
+    t.string "messages", array: true
     t.index ["signature"], name: "index_oscal_documents_on_signature", unique: true
   end
 

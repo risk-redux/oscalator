@@ -14,17 +14,17 @@
         <tr>
             <td>
             <%= link_to oscal_layer_path(r.oscal_model.oscal_layer), { class: "link-underline link-underline-opacity-0" } do %>
-            <i class="fa-solid fa-eye fa-fw"></i> <%= r.oscal_model.oscal_layer.title %>
+            <%= r.oscal_model.oscal_layer.title %>
             <% end %>
             </td>
             <td>
             <%= link_to oscal_model_path(r.oscal_model), { class: "link-underline link-underline-opacity-0" } do %>
-            <i class="fa-solid fa-eye fa-fw"></i> <%= r.oscal_model.title %>
+            <%= r.oscal_model.title %>
             <% end %>
             </td>
             <td>
             <%= link_to oscal_schema_path(r.id), { class: "link-underline link-underline-opacity-0" } do %>
-            <i class="fa-solid fa-eye fa-fw"></i> <%= r.format %>
+            <%= r.format %>
             <% end %>
             </td>
             <td><%= r.blob.nil? ? "--" : r.blob.bytesize %></td>
