@@ -24,7 +24,4 @@ Rails.application.routes.draw do
   resources :oscal_models
 
   resources :oscal_layers
-
-  get "/validator", to: "validator#index", as: :validator
-  post "/validator", to: "validator#validate", as: :validate
 end
