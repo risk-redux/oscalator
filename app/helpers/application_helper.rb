@@ -9,6 +9,10 @@ module ApplicationHelper
     params[:controller] == controller ? "active" : nil
   end
 
+  def row_check(check)
+    render "shared/row_check", check: check
+  end
+
   def lorem
     render "shared/lorem"
   end

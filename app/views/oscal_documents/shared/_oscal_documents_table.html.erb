@@ -21,9 +21,17 @@
               <%= r.short_sig(5) %>
             <% end %>
             </td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td>
+              <span class="badge text-bg-secondary">
+                <% if r.oscal_schema.nil? %>
+                nil
+                <% else %>
+                <%= r.oscal_schema.top_node %>
+                <% end %>
+              </span>
+            </td>
+            <td class="text-center"><%= row_check r.is_well_formed %></td>
+            <td class="text-center"><%= row_check r.is_schema_valid %></td>
 
             <td class="text-end">
             <%= button_to oscal_document_path(r.id), { method: :delete, type: "button", class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Are you sure?" } } do %>

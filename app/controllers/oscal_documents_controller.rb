@@ -14,15 +14,15 @@ before_action :set_oscal_document, only: %i[ show destroy ]
 
   def create
     begin
-      # @oscal_document = OscalDocument.new(oscal_document_params)
       @oscal_document = OscalDocument.create_or_find_by(oscal_document_params)
 
       if @oscal_document.save # New Document
+        puts "\n\n\n\nHello! #{ @oscal_document[:id] }\n\n\n\n"
         redirect_to oscal_document_path @oscal_document[:id]
       else # Retrieved Document
         signature = oscal_document_params[:signature]
         document = OscalDocument.find_by(signature: signature)
-
+        puts "\n\n\n\nHey! #{ signature }\n\n\n\n"
         redirect_to oscal_document_path document
       end
     rescue Exception => exp
@@ -55,6 +55,7 @@ before_action :set_oscal_document, only: %i[ show destroy ]
       is_type_okay: nil,
       is_well_formed: nil,
       is_schema_valid: nil,
+      oscal_schema_id: nil,
       messages: [ ]
     }
 
@@ -72,23 +73,24 @@ before_action :set_oscal_document, only: %i[ show destroy ]
           if malforms.empty?
             block[:is_well_formed] = true
 
-            # Confirm OSCAL `Model` type.
+            # Confirm OSCAL `Schema`.
             model = nokogiri_object.root.name
-            models = OscalModel.select(:xml_node).map { |x| x.xml_node }
+            schema_models = OscalSchema.where(format: "XML").select(:top_node).map { |x| x.top_node }
 
-            if models.include? model
+            if schema_models.include? model
               # Namespace searching.
               version = nokogiri_object.xpath('//xmlns:metadata//xmlns:oscal-version')[0].text
 
-              # TODO: Validate against OSCAL schema.
-              schema_blob = OscalModel.where(xml_node: model).first.oscal_schemas.where(format: "XML").first.blob
+              schema = OscalSchema.where(top_node: model, format: "XML").first
+              schema_blob = schema.blob
               schema_doc = Nokogiri::XML::Document.parse(schema_blob)
-              schema = Nokogiri::XML::Schema.from_document(schema_doc)
+              schema_object = Nokogiri::XML::Schema.from_document(schema_doc)
               
-              errors = schema.validate nokogiri_object
+              errors = schema_object.validate nokogiri_object
 
               if errors.empty?
                 block[:is_schema_valid] = true
+                block[:oscal_schema_id] = schema.id
               else
                 block[:is_schema_valid] = false
 
@@ -117,6 +119,8 @@ before_action :set_oscal_document, only: %i[ show destroy ]
           block[:messages].push "Error [Invalid Content]: Validator currently only supports XML-formatted OSCAL content."
         end
       rescue Exception => exp
+        puts "\n\n\n", "Error [General Exception]", exp, "\n\n\n"
+
         block[:is_type_okay] = false
         block[:is_well_formed] = false
         block[:is_schema_valid] = false

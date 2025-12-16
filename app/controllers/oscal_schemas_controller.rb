@@ -45,6 +45,6 @@ class OscalSchemasController < ApplicationController
   end
 
   def oscal_schema_params
-    params.expect(oscal_schema: [ :oscal_model_id, :url, :format, :blob ])
+    params.expect(oscal_schema: [ :oscal_model_id, :url, :format, :top_node, :blob ])
   end
 end

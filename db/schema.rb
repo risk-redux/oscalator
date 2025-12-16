@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_02_141835) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_09_193117) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,7 +41,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_02_141835) do
   create_table "oscal_models", force: :cascade do |t|
     t.bigint "oscal_layer_id"
     t.string "title"
-    t.string "xml_node"
     t.text "description"
     t.string "current_state"
     t.string "version"
@@ -69,6 +68,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_02_141835) do
     t.boolean "is_current"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "top_node"
     t.index ["oscal_model_id"], name: "index_oscal_schemas_on_oscal_model_id"
   end
 end

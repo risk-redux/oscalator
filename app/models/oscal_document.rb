@@ -1,5 +1,6 @@
 class OscalDocument < ApplicationRecord
   validates :signature, uniqueness: true
+  belongs_to :oscal_schema, optional: true
 
   def short_sig(length)
     unless self.signature.nil?

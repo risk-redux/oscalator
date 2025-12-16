@@ -45,6 +45,6 @@ class OscalModelsController < ApplicationController
   end
 
   def oscal_model_params
-    params.expect(oscal_model: [ :title, :oscal_layer_id, :description, :current_state, :version ])
+    params.expect(oscal_model: [ :title, :oscal_layer_id, :description, :current_state, :version, :xml_node ])
   end
 end
