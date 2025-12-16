@@ -12,7 +12,7 @@
   <div class="alert alert-success d-flex align-items-center" role="alert">
     <i class="fa-regular fa-circle-check fa-fw alert-icon"></i>
     <div>
-      File type okay!
+      <h3>File type okay!</h3>
     </div>
   </div>
   <% end %>
@@ -21,7 +21,7 @@
   <div class="alert alert-success d-flex align-items-center" role="alert">
     <i class="fa-regular fa-circle-check fa-fw alert-icon"></i>
     <div>
-      Content is well-formed!
+      <h3>Content is well-formed!</h3>
     </div>
   </div>  
   <% end %>
@@ -30,19 +30,32 @@
   <div class="alert alert-success d-flex align-items-center" role="alert">
     <i class="fa-regular fa-circle-check fa-fw alert-icon"></i>
     <div>
-      Content successfully validates against OSCAL schema!
+      <h3>Content successfully validates against OSCAL schema!</h3>
     </div>
   </div>
   <% end %>
 
-  <% unless @oscal_document.messages.nil? || @oscal_document.messages.empty? %>
-    <% @oscal_document.messages.each do |m| %>
-    <div class="alert alert-warning d-flex align-items-center" role="alert">
-      <i class="fa-regular fa-triangle-exclamation fa-fw alert-icon"></i>
-      <div>
-        <%= m %>
+  <% unless @oscal_document.oscal_document_grades.nil? || @oscal_document.oscal_document_grades.empty? %>
+    <% @oscal_document.oscal_document_grades.each do |g| %>
+      <% if g.grade_type == "warning" %>
+      <div class="alert alert-warning d-flex align-items-center" role="alert">
+        <i class="fa-regular fa-triangle-exclamation fa-fw alert-icon"></i>
+        <div>
+          <h3>Warning: <%= g.title %></h3>
+          <hr>
+          <p><%= g.body %></p>
+        </div>
       </div>
-    </div>
+      <% elsif g.grade_type == "error" %>
+      <div class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="fa-regular fa-regular fa-dumpster-fire fa-fw alert-icon"></i>
+        <div>
+          <h3>Error: <%= g.title %></h3>
+          <hr>
+          <p><%= g.body %></p>
+        </div>
+      </div>
+      <% end %>
     <% end %>
   <% end %>
 

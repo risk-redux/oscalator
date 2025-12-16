@@ -17,12 +17,16 @@ before_action :set_oscal_document, only: %i[ show destroy ]
       @oscal_document = OscalDocument.create_or_find_by(oscal_document_params)
 
       if @oscal_document.save # New Document
-        puts "\n\n\n\nHello! #{ @oscal_document[:id] }\n\n\n\n"
+        
+        content = File.open(params[:oscal_document]).read
+
+        validate(@oscal_document, content)
+
         redirect_to oscal_document_path @oscal_document[:id]
       else # Retrieved Document
         signature = oscal_document_params[:signature]
         document = OscalDocument.find_by(signature: signature)
-        puts "\n\n\n\nHey! #{ signature }\n\n\n\n"
+        
         redirect_to oscal_document_path document
       end
     rescue Exception => exp
@@ -49,21 +53,12 @@ before_action :set_oscal_document, only: %i[ show destroy ]
     Digest::SHA256.hexdigest content
   end
 
-  def validate(file_ext, file_content_type, content)
-    block = {
-      oscal_schema_id: nil,
-      is_type_okay: nil,
-      is_well_formed: nil,
-      is_schema_valid: nil,
-      oscal_schema_id: nil,
-      messages: [ ]
-    }
-
+  def validate(oscal_document, content)
     unless content.nil? || content.empty?
       begin
         # Check file type. Naive.
-        if file_content_type == 'text/xml' && file_ext == '.xml'
-          block[:is_type_okay] = true
+        if oscal_document.file_content_type == 'text/xml' && oscal_document.file_ext == '.xml'
+          oscal_document.is_type_okay = true
 
           # Check XML well-formed.
           nokogiri_object = Nokogiri::XML content
@@ -71,7 +66,7 @@ before_action :set_oscal_document, only: %i[ show destroy ]
           malforms = nokogiri_object.errors
 
           if malforms.empty?
-            block[:is_well_formed] = true
+            oscal_document.is_well_formed = true
 
             # Confirm OSCAL `Schema`.
             model = nokogiri_object.root.name
@@ -89,53 +84,95 @@ before_action :set_oscal_document, only: %i[ show destroy ]
               errors = schema_object.validate nokogiri_object
 
               if errors.empty?
-                block[:is_schema_valid] = true
-                block[:oscal_schema_id] = schema.id
+                oscal_document.is_schema_valid = true
+                oscal_document.oscal_schema_id = schema.id
               else
-                block[:is_schema_valid] = false
+                oscal_document.is_schema_valid = false
 
                 errors.each do |e|
-                  block[:messages].push "Error [OSCAL Schema Validation]: #{ e }"
+                  grade = OscalDocumentGrade.new
+
+                  grade.oscal_document_id = oscal_document.id
+                  grade.grade_type = "error"
+                  grade.title = "OSCAL Schema Validation"
+                  grade.body = e
+
+                  grade.save
                 end
               end
             else
-              block[:is_schema_valid] = false
+              oscal_document.is_schema_valid = false
 
-              block[:messages].push "Error [OSCAL Schema Validation]: Content does not specify a known OSCAL model."
+              grade = OscalDocumentGrade.new
+
+              grade.oscal_document_id = oscal_document.id
+              grade.grade_type = "error"
+              grade.title = "OSCAL Schema Validation"
+              grade.body = "Content does not specify a known OSCAL model."
+
+              grade.save
             end
           else
             malforms.each do |m|
-              block[:is_well_formed] = false
-              block[:is_schema_valid] = false
+              oscal_document.is_well_formed = false
+              oscal_document.is_schema_valid = false
 
-              block[:messages].push "Error [Malformed XML]: #{ m }"
+              grade = OscalDocumentGrade.new
+              
+              grade.oscal_document_id = oscal_document.id
+              grade.grade_type = "warning"
+              grade.title = "Malformed XML"
+              grade.body = m
+
+              grade.save
             end
           end
         else
-          block[:is_type_okay] = false
-          block[:is_well_formed] = false
-          block[:is_schema_valid] = false
+          oscal_document.is_type_okay = false
+          oscal_document.is_well_formed = false
+          oscal_document.is_schema_valid = false
 
-          block[:messages].push "Error [Invalid Content]: Validator currently only supports XML-formatted OSCAL content."
+          grade = OscalDocumentGrade.new
+
+          grade.oscal_document_id = oscal_document.id
+          grade.grade_type = "warning"
+          grade.title = "Invalid Content"
+          grade.body = "Validator currently only supports XML-formatted OSCAL content."
+
+          grade.save
         end
       rescue Exception => exp
         puts "\n\n\n", "Error [General Exception]", exp, "\n\n\n"
 
-        block[:is_type_okay] = false
-        block[:is_well_formed] = false
-        block[:is_schema_valid] = false
+        oscal_document.is_type_okay = false
+        oscal_document.is_well_formed = false
+        oscal_document.is_schema_valid = false
 
-        block[:messages].push "Error [General Exception]: #{ exp }"
+        grade = OscalDocumentGrade.new
+
+        grade.oscal_document_id = oscal_document.id
+        grade.grade_type = "error"
+        grade.title = "General Exception"
+        grade.body = exp
+
+        grade.save
       end
     else
-      block[:is_type_okay] = false
-      block[:is_well_formed] = false
-      block[:is_schema_valid] = false
+      oscal_document.is_type_okay = false
+      oscal_document.is_well_formed = false
+      oscal_document.is_schema_valid = false
 
-      block[:messages].push "Error [Invalid Content]: Validator currently only supports XML-formatted OSCAL content."
+      grade = OscalDocumentGrade.new
+    
+      grade.oscal_document_id = oscal_document.id
+      grade.grade_type = "error"
+      grade.title = "Invalid Content"
+      grade.body = "Validator currently only supports XML-formatted OSCAL content."
+
+      grade.save
     end
 
-    return block
+    oscal_document.save
   end
 
   def set_oscal_document
@@ -156,8 +193,6 @@ before_action :set_oscal_document, only: %i[ show destroy ]
     params[:meta][:file_ext] = file_ext
     params[:meta][:file_content_type] = file_content_type
     params[:meta][:file_size] = file_size
-    params[:meta] = params[:meta].merge validate(file_ext, file_content_type, content)
-    # params[:meta][:all_the_other_attributes] = STUFF
 
     puts "\n\n\n", "PARAMS", params[:meta], "\n\n\n"
 
@@ -166,12 +201,7 @@ before_action :set_oscal_document, only: %i[ show destroy ]
       :file_name, 
       :file_ext, 
       :file_content_type, 
-      :file_size,
-      :oscal_schema_id,
-      :is_type_okay,
-      :is_well_formed,
-      :is_schema_valid,
-      messages: [ ]
+      :file_size
     ])
   end
 end
